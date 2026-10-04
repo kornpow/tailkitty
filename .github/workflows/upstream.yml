@@ -2,11 +2,12 @@ name: Upstream release check
 
 on:
   schedule:
-    - cron: "17 15 * * *"
+    - cron: "17 15 * * 1"
   workflow_dispatch:
 
 permissions:
   contents: read
+  issues: write
 
 jobs:
   tailcat:
@@ -17,4 +18,37 @@ jobs:
         with:
           cache: true
       - run: uv sync --all-groups --locked
-      - run: mise run upstream-check
+      - id: check
+        continue-on-error: true
+        run: mise run upstream-check
+      - name: Open upstream update issue
+        if: steps.check.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          issue=$(gh issue list \
+            --state open \
+            --search 'Tailcat upstream release available in:title' \
+            --json number \
+            --jq '.[0].number // empty')
+          if [ -z "$issue" ]; then
+            gh issue create \
+              --title 'Tailcat upstream release available' \
+              --body "The scheduled upstream check failed. Review the [workflow run](${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}) and the [latest Tailcat release](https://github.com/tailscale/tailcat/releases/latest), then update the immutable pin if appropriate."
+          fi
+      - name: Close resolved upstream update issue
+        if: steps.check.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          issue=$(gh issue list \
+            --state open \
+            --search 'Tailcat upstream release available in:title' \
+            --json number \
+            --jq '.[0].number // empty')
+          if [ -n "$issue" ]; then
+            gh issue close "$issue" \
+              --comment 'The pinned Tailcat version now matches the latest stable release.'
+          fi

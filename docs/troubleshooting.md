@@ -212,7 +212,7 @@ Server-side checks:
 
 - `serve ssh` requires `--ssh-authorized-keys`.
 - Every key file must exist and every `user@github` source must be reachable at startup.
-- Authorized-key options such as `command=` and `from=` are unsupported in Tailcat v0.6.
+- Authorized-key options such as `command=` and `from=` are unsupported in Tailcat v0.7.
 - The system account running the server determines shell and filesystem access.
 
 Client-side checks:

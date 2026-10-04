@@ -68,8 +68,9 @@ commands.
 
 Each `UDPConnection` owns a private loopback SOCKS5 UDP association. Python encodes and validates
 the SOCKS5 datagram envelope; the upstream process carries each payload over Tailcat's WireGuard
-tunnel without merging datagrams. A small recorded source patch adds opt-in `serve --udp`
-forwarding from selected tunnel ports to matching `127.0.0.1` UDP ports.
+tunnel without merging datagrams. A small recorded source patch exposes Tailcat v0.7's UDP
+forwarding primitives as opt-in `serve --udp` forwarding from selected tunnel ports to matching
+IPv4-loopback (`127.0.0.1`) UDP ports.
 
 This keeps the cryptographic and network stack native while exposing typed synchronous and asyncio
 lifecycle APIs. Closing a connection closes its sockets and terminates and reaps the owned Tailcat

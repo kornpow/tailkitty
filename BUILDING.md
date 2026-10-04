@@ -12,10 +12,10 @@ Mise is the source of truth for build tools:
 
 | Tool | Pin |
 | --- | --- |
-| Python | 3.13.11 |
+| Python | 3.13.16 |
 | Go | 1.27.1 |
-| uv | 0.12.7 |
-| Tailcat | `v0.6.0` |
+| uv | 0.12.22 |
+| Tailcat | `v0.7.0` |
 
 Install and synchronize them with:
 
@@ -190,8 +190,9 @@ exactly one target.
 mise run upstream-check
 ```
 
-This bounded GitHub API check fails when a newer stable Tailcat release exists. A daily scheduled
-workflow runs the same command. Before updating the pin, review:
+This bounded GitHub API check fails when a newer stable Tailcat release exists. A weekly scheduled
+workflow turns that signal into one deduplicated GitHub issue and closes it after the pin catches
+up. Before updating the pin, review:
 
 - Upstream changelog and security notes.
 - `wire.go` for address fields and validation changes.

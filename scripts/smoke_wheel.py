@@ -20,34 +20,46 @@ import threading
 
 from tailkitty import Client, ServerProcess
 
-sock = socket.socket(type=socket.SOCK_DGRAM)
-sock.settimeout(5)
-sock.bind(("127.0.0.1", 0))
-port = sock.getsockname()[1]
+def echo_socket():
+    sock = socket.socket(type=socket.SOCK_DGRAM)
+    sock.settimeout(5)
+    sock.bind(("127.0.0.1", 0))
+    def echo():
+        data, source = sock.recvfrom(2048)
+        sock.sendto(data, source)
+    thread = threading.Thread(target=echo, daemon=True)
+    thread.start()
+    return sock, thread
 
-def echo():
-    data, source = sock.recvfrom(2048)
-    sock.sendto(data, source)
-
-thread = threading.Thread(target=echo, daemon=True)
-thread.start()
+served_sock, served_thread = echo_socket()
+exit_sock, exit_thread = echo_socket()
 try:
     server = ServerProcess(
         key="new",
-        udp=port,
+        serve="exit-node",
+        udp=served_sock.getsockname()[1],
         env={"TS_DEBUG_TAILCAT_LOCAL_DERP": "1"},
     )
     try:
         server.start(timeout=5)
-        with Client(server.token).connect_udp(port, timeout=5) as connection:
+        client = Client(server.token)
+        with client.connect_udp(served_sock.getsockname()[1], timeout=5) as connection:
             response = connection.request(b"tailkitty-udp-smoke", timeout=3)
             assert response.data == b"tailkitty-udp-smoke"
+        with client.connect_udp(
+            exit_sock.getsockname()[1], host="127.0.0.1", timeout=5
+        ) as connection:
+            response = connection.request(b"tailkitty-exit-node-udp-smoke", timeout=3)
+            assert response.data == b"tailkitty-exit-node-udp-smoke"
     finally:
         server.stop(grace_period=2)
-    thread.join(timeout=1)
-    assert not thread.is_alive()
+    served_thread.join(timeout=1)
+    exit_thread.join(timeout=1)
+    assert not served_thread.is_alive()
+    assert not exit_thread.is_alive()
 finally:
-    sock.close()
+    served_sock.close()
+    exit_sock.close()
 """
 
 

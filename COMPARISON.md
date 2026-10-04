@@ -5,7 +5,7 @@ independent Python projects built around upstream
 [Tailscale Tailcat](https://github.com/tailscale/tailcat). They are not rename-compatible packages:
 install and import the one you intend.
 
-This comparison was checked on 2026-09-08 against `pytailcat` 0.1.4 and Tailkitty 0.2.3.
+This comparison was checked on 2026-10-04 against `pytailcat` 0.1.4 and Tailkitty 0.3.0.
 
 ## Summary
 
@@ -16,11 +16,11 @@ This comparison was checked on 2026-09-08 against `pytailcat` 0.1.4 and Tailkitt
 
 ## Feature comparison
 
-| Capability | `pytailcat` 0.1.4 | Tailkitty 0.2.3 |
+| Capability | `pytailcat` 0.1.4 | Tailkitty 0.3.0 |
 | --- | --- | --- |
 | Distribution/import | `pytailcat` | `tailkitty` |
-| Upstream data plane | Bundled Tailcat executable | Pinned Tailcat v0.6.0 executable |
-| Upstream revision | Pre-release commit `c04c5af` | Signed stable tag `v0.6.0` |
+| Upstream data plane | Bundled Tailcat executable | Pinned Tailcat v0.7.0 executable |
+| Upstream revision | Pre-release commit `c04c5af` | Immutable stable tag `v0.7.0` |
 | CLI compatibility | `tailcat` wrapper | `tailkitty` plus `tailcat` alias |
 | Address parsing | Delegated to executable | Typed pure-Python `ConnInfo` model |
 | Modern address fields | Depends on older bundled executable | Disco key and WireGuard PSK validated and preserved |
@@ -29,7 +29,7 @@ This comparison was checked on 2026-09-08 against `pytailcat` 0.1.4 and Tailkitt
 | DNS destinations | Delegated to executable | Pure-Python sync and asyncio resolution |
 | Client API | Thin synchronous process wrapper | Typed finite, streaming, sync, and asyncio clients |
 | Application UDP | Depends on older bundled executable | Typed sync/async datagrams and opt-in localhost serving |
-| Server API | Synchronous `ServerProcess` | Managed sync/async servers with typed v0.6 options |
+| Server API | Synchronous `ServerProcess` | Managed sync/async servers with typed v0.7 options |
 | Lifecycle cleanup | Basic process management | Bounded startup, terminate/kill escalation, reaping |
 | Bundle verification | Package transport integrity | Runtime target, schema, size, and SHA-256 verification |
 | Invalid bundle policy | Not documented as fail-closed | Explicit fail-closed behavior |

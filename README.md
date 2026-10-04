@@ -11,7 +11,7 @@ Tailscale's data plane.
 Tailkitty gives Python users two things:
 
 - Pure-Python tools for Tailcat addresses, DNS destinations, and DERP-map resolution.
-- A pinned Tailcat v0.6.0 executable for the interoperable WireGuard, DERP, NAT-traversal, and
+- A pinned Tailcat v0.7.0 executable for the interoperable WireGuard, DERP, NAT-traversal, and
   userspace-networking data plane.
 
 The executable in each platform wheel is checked for its target, version, size, and SHA-256 digest
@@ -209,8 +209,10 @@ Everything else passes unchanged to the pinned Tailcat executable:
 tailkitty serve --help
 tailkitty ping --until-direct 'tc...'
 tailkitty forward 'tc...' 18080:8080
+tailkitty browse 'tc...'
 tailkitty recv ~/inbox
 tailkitty cp report.pdf 'tc...':
+tailkitty serve exec -- /usr/bin/fortune
 tailkitty serve --ssh-authorized-keys=alice@github ssh
 tailkitty ssh 'tc...'
 tailkitty socks 'tc...' curl http://server.tailcat:8080/
@@ -218,8 +220,8 @@ tailkitty genkey --client --key=client-default
 ```
 
 Run `tailkitty readme` for the documentation embedded in the bundled Tailcat version. Tailkitty's
-typed UDP API uses Tailcat v0.6's SOCKS5 UDP association and an auditable bundled patch that adds
-opt-in `127.0.0.1` UDP serving to the CLI.
+typed UDP API uses Tailcat v0.7's SOCKS5 UDP association and native UDP forwarding primitives plus
+an auditable patch that adds narrowly filtered, opt-in IPv4-loopback UDP serving to the CLI.
 
 ## Addresses and DNS
 

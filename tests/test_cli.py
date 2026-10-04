@@ -17,8 +17,8 @@ def test_parse_command(capsys) -> None:
 
 def test_doctor_json_is_machine_readable(capsys, monkeypatch) -> None:
     report = {
-        "tailkitty_version": "0.2.3",
-        "python_version": "3.13.11",
+        "tailkitty_version": "0.3.0",
+        "python_version": "3.13.16",
         "machine": "arm64",
         "backend": {"path": "/bundle/tailcat", "source": "bundle", "executable": True},
     }

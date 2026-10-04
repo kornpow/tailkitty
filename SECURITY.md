@@ -35,7 +35,7 @@ service behind it still accepts every holder of the address.
 
 ## Addresses are capability material
 
-Tailcat v0.6 addresses can contain:
+Tailcat v0.7 addresses can contain:
 
 - The server's WireGuard public key.
 - A distinct discovery public key.
@@ -114,9 +114,9 @@ These services have broader consequences than a one-shot byte stream:
 Tailkitty does not add authentication to the application behind a served port.
 
 UDP serving is separately opt-in through `ServerProcess(udp=...)`. Selected Tailcat UDP ports are
-forwarded only to matching `127.0.0.1` UDP ports; the local application still needs its own
-authentication where appropriate. UDP source addresses seen by the local application belong to
-the proxy path and are not a substitute for Tailcat client identity or `--allow`.
+forwarded only to matching IPv4-loopback (`127.0.0.1`) UDP ports; the local application still
+needs its own authentication where appropriate. UDP source addresses seen by the local application
+belong to the proxy path and are not a substitute for Tailcat client identity or `--allow`.
 
 ## Bundle trust model
 

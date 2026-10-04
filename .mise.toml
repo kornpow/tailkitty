@@ -1,7 +1,7 @@
 [tools]
-python = "3.13.11"
+python = "3.13.16"
 go = "1.27.1"
-uv = "0.12.7"
+uv = "0.12.22"
 
 [env]
 UV_CACHE_DIR = "{{config_root}}/.cache/uv"

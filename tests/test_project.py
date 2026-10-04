@@ -51,5 +51,18 @@ def test_release_workflow_publishes_then_creates_github_release() -> None:
     assert "checksums/SHA256SUMS" in steps[release_index]["run"]
 
 
+def test_upstream_workflow_reports_one_actionable_issue() -> None:
+    workflow = yaml.safe_load((ROOT / ".github" / "workflows" / "upstream.yml").read_text())
+    assert workflow["permissions"]["issues"] == "write"
+    triggers = workflow.get("on", workflow.get(True))
+    assert triggers["schedule"] == [{"cron": "17 15 * * 1"}]
+    steps = workflow["jobs"]["tailcat"]["steps"]
+    check = next(step for step in steps if step.get("id") == "check")
+    assert check["continue-on-error"] is True
+    issue_step = next(step for step in steps if step.get("name") == "Open upstream update issue")
+    assert "gh issue list" in issue_step["run"]
+    assert "gh issue create" in issue_step["run"]
+
+
 def test_package_advertises_typing() -> None:
     assert (ROOT / "src" / "tailkitty" / "py.typed").is_file()

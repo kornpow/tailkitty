@@ -107,8 +107,33 @@ for a free port and prints the selected listener address:
 tailkitty forward 'tc...' 0:8080
 ```
 
+For a web service on remote port 80, `browse` chooses a free local port, starts the forwarder, and
+opens the system browser:
+
+```console
+tailkitty browse 'tc...'
+```
+
 Forwarders bind to `127.0.0.1` by default. `--bind=0.0.0.0` exposes the local listener to other
 machines and should be an explicit security decision.
+
+## Run a command for each connection
+
+Tailcat v0.7's `exec` service starts one process per incoming TCP connection, attaching the
+connection to its standard input and output. Arguments after `--` are passed directly without an
+intermediate shell:
+
+```console
+# Server
+tailkitty serve --allow='nodekey:...' exec -- /usr/bin/fortune
+
+# Client
+tailkitty 'tc...'
+```
+
+The command receives the authenticated tunnel peer in `TAILCAT_PEER_KEY` and its Tailcat endpoint
+in `TAILCAT_REMOTE_ADDR`. Treat the command as a remotely reachable service: use `--allow`, choose
+a narrowly capable executable, and validate its input.
 
 ## Make a write-only file drop box
 
@@ -190,7 +215,7 @@ tailkitty ssh 'tc...' uname -a
 
 The server fetches `alice@github` from `https://github.com/alice.keys` once during startup. Startup
 fails if any source is unavailable or contains invalid keys. Authorized-key options such as
-`command=` and `from=` are not supported by Tailcat v0.6.
+`command=` and `from=` are not supported by Tailcat v0.7.
 
 `tailkitty serve ssh` without `--ssh-authorized-keys` fails deliberately. The separate
 `no-auth-ssh` service gives a shell to anyone who possesses the address and should be used only
@@ -238,6 +263,19 @@ The SOCKS proxy can also route ordinary destinations through an exit node:
 ```console
 tailkitty socks 'tc...' curl https://example.com/
 ```
+
+Tailcat v0.7 also forwards UDP through exit nodes. The typed client selects an arbitrary target
+with `host`; this example queries a DNS server visible from the exit-node machine:
+
+```python
+from tailkitty import Client
+
+with Client("tc...").connect_udp(53, host="192.168.1.1", timeout=10) as connection:
+    reply = connection.request(b"...encoded DNS query...", timeout=3)
+```
+
+The byte string must be a real application datagram; Tailkitty transports it but does not encode
+DNS or other application protocols.
 
 ## Exchange UDP datagrams from Python
 

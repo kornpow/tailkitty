@@ -50,8 +50,8 @@ def _udp_value(value: int | Iterable[int] | None) -> str | None:
     if not ports:
         return None
     for port in ports:
-        if not 0 <= port <= 65535:
-            raise ValueError(f"UDP port must be between 0 and 65535, got {port}")
+        if not 1 <= port <= 65535:
+            raise ValueError(f"UDP port must be between 1 and 65535, got {port}")
     return ",".join(str(port) for port in ports)
 
 

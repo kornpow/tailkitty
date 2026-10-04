@@ -239,8 +239,9 @@ with ServerProcess(udp=[5353, 9000], key="new", allow=["nodekey:..."]) as server
     input("Press Enter to stop the UDP tunnel... ")
 ```
 
-`udp` accepts one integer or an iterable of integers. It is opt-in and independent of TCP `serve`;
-the bundled backend forwards only the selected Tailcat UDP ports to the same ports on `127.0.0.1`.
+`udp` accepts one integer or an iterable of integers between 1 and 65535. It is opt-in and
+independent of TCP `serve`; the bundled backend forwards only the selected Tailcat UDP ports to the
+same ports on IPv4 localhost (`127.0.0.1`).
 This server feature is a Tailkitty patch to the pinned executable. An unpatched external backend
 selected through `TAILKITTY_BACKEND` may reject `--udp`.
 

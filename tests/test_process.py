@@ -72,7 +72,7 @@ def test_empty_allow_means_allow_none(fake_backend) -> None:
     assert server.arguments == ["serve", "--allow=none"]
 
 
-def test_server_typed_v06_options(fake_backend, tmp_path) -> None:
+def test_server_typed_options(fake_backend, tmp_path) -> None:
     server = ServerProcess(
         serve=[80, "ssh", "files"],
         key="server",
@@ -102,9 +102,10 @@ def test_server_typed_v06_options(fake_backend, tmp_path) -> None:
     ]
 
 
-def test_server_rejects_invalid_udp_port(fake_backend) -> None:
-    with pytest.raises(ValueError, match="UDP port must be between"):
-        ServerProcess(udp=65_536)
+@pytest.mark.parametrize("port", [0, 65_536])
+def test_server_rejects_invalid_udp_port(fake_backend, port: int) -> None:
+    with pytest.raises(ValueError, match=str(port)):
+        ServerProcess(udp=port)
 
 
 def test_async_apis(fake_backend) -> None:

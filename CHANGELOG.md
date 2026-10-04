@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.3.0 - 2026-10-04
+
+- Upgrade the bundled data plane to Tailcat v0.7.0, gaining UDP exit-node forwarding, reliable
+  Windows localhost serving, `browse`, `exec`, improved SCP compatibility, Android support, and
+  upstream transport performance improvements.
+- Rebase the opt-in UDP serving patch onto Tailcat's native UDP forwarding implementation while
+  retaining narrowly filtered `ServerProcess(udp=...)` ports and rejecting unusable port zero.
+- Refresh Python and uv build pins plus locked Python dependencies.
+- Replace noisy daily upstream-check failures with a weekly, deduplicated GitHub issue.
+
 ## 0.2.3 - 2026-09-08
 
 - Add typed synchronous and asyncio UDP connections that preserve datagram boundaries through
